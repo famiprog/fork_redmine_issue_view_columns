@@ -51,3 +51,13 @@
   justify-content: space-around;
   align-items: center;
 }
+
+/* Expand / collapse toggle of sub-issues (rendered as an empty span, see IssueViewColumnsIssuesHelper).
+   Since Redmine 6, .icon is "display: inline-flex", so an empty span has height 0 and is invisible.
+   min-height has no effect on a plain inline span (Redmine 5), so this is safe for both. */
+span.icon-toggle-minus[onclick],
+span.icon-toggle-plus[onclick] {
+  min-height: 16px;
+  vertical-align: middle;
+  cursor: pointer;
+}

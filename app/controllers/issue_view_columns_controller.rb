@@ -18,7 +18,8 @@ class IssueViewColumnsController < ApplicationController
     end
 
     begin
-      json_data = JSON.parse(request.body.read)
+      # raw_post: since Rack 3 (Redmine 6) request.body is not rewound after Rails parsed it, body.read returns ""
+      json_data = JSON.parse(request.raw_post)
     rescue JSON::ParserError
       render json: { error: I18n.t("invalid_json_format") }, status: :unprocessable_entity
       return
