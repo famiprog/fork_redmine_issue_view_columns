@@ -33,7 +33,7 @@ module IssueViewColumnsIssuesHelper
 
     # Generate buttons for deleting if the user has the right permissions
     buttons = if manage_relations
-        link_to l(:label_delete_link_to_subtask),
+        link_to sprite_icon('link-break', l(:label_delete_link_to_subtask)),
                 issue_path(id: child.id,
                            issue: { parent_issue_id: '' },
                            back_url: issue_path(issue.id),
@@ -59,7 +59,8 @@ module IssueViewColumnsIssuesHelper
 
     if child.descendants.any? && (!all_descendants_closed || with_closed_issues)
       # Generate toggle icon for expanding/collapsing subissues
-      icon_class = collapsed_ids.include?(child.id) ? 'icon icon-toggle-plus' : 'icon icon-toggle-minus'
+      # The icon-toggle-* class keeps the state (used by collapseExpand) and shows the plugin's PNG (see issue_view_columns.css)
+      icon_class = collapsed_ids.include?(child.id) ? 'icon-toggle-plus' : 'icon-toggle-minus'
       expand_icon = content_tag('span', '', class: icon_class, onclick: 'collapseExpand(this)')
       subject_content = "#{expand_icon} #{link_to_issue(child, project: (issue.project_id != child.project_id))}".html_safe
     else
@@ -221,7 +222,7 @@ module IssueViewColumnsIssuesHelper
 
       tr_classes = "hascontextmenu #{other_issue.css_classes} #{cycle 'odd', 'even'} #{relation.css_classes_for other_issue}"
       buttons = if manage_relations
-                  link_to l(:label_relation_delete),
+                  link_to sprite_icon('link-break', l(:label_relation_delete)),
                           relation_path(relation),
                           remote: true,
                           method: :delete,

@@ -52,12 +52,17 @@
   align-items: center;
 }
 
-/* Expand / collapse toggle of sub-issues (rendered as an empty span, see IssueViewColumnsIssuesHelper).
-   Since Redmine 6, .icon is "display: inline-flex", so an empty span has height 0 and is invisible.
-   min-height has no effect on a plain inline span (Redmine 5), so this is safe for both. */
+/* Expand / collapse toggle of sub-issues (see IssueViewColumnsIssuesHelper): the PNG icons of Redmine 5
+   (shipped with the plugin, Redmine 7 doesn't use them anymore), easier to tell apart than the SVG toggle-plus / toggle-minus */
 span.icon-toggle-minus[onclick],
 span.icon-toggle-plus[onclick] {
-  min-height: 16px;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
   vertical-align: middle;
   cursor: pointer;
+  background: url(../images/bullet_toggle_minus.png) no-repeat center;
+}
+span.icon-toggle-plus[onclick] {
+  background-image: url(../images/bullet_toggle_plus.png);
 }
