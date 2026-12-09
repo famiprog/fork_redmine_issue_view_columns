@@ -19,7 +19,7 @@ Basic functionality
 Requirements
 ------------
 
-* Redmine version >= 5.0
+* Redmine version >= 6.0
 * Redmine Plugin: [additionals](https://github.com/alphanodes/additionals)
 * Ruby version >= 2.7
 
